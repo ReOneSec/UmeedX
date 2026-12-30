@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Image from "next/image";
+import { SkeletonImage } from "@/components/SkeletonImage";
 import { useEffect, useState } from "react";
 import { ArrowRight, Check, X } from "lucide-react";
 import type { Product } from "@/data/products";
@@ -14,8 +14,15 @@ const ProductSpecimenCanvas = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-64 items-center justify-center text-xs text-cream/60 sm:h-72">
-        Loading view…
+      <div
+        className="flex h-64 items-center justify-center bg-espresso sm:h-72"
+        aria-label="Loading 3D form"
+      >
+        <div className="relative h-36 w-36 rounded-full border border-cream/10">
+          <div className="skeleton-dark absolute inset-3 rounded-full opacity-75" />
+          <div className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-cream/10" />
+          <div className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-cream/10" />
+        </div>
       </div>
     ),
   }
@@ -82,10 +89,11 @@ export function ProductDrawer({
         <div className="relative shrink-0 bg-espresso text-cream">
           <div className="relative h-64 w-full sm:h-72">
             {mediaMode === "photo" ? (
-              <Image
+              <SkeletonImage
                 src={product.image}
                 alt={`${product.name} — ${product.origin}`}
                 fill
+                tone="dark"
                 loading="lazy"
                 decoding="async"
                 sizes="576px"

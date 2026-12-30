@@ -186,4 +186,40 @@ body {
   .btn-lift:hover {
     transform: none;
   }
+  .skeleton-light,
+  .skeleton-dark {
+    animation: none;
+  }
+}
+
+/* Editorial skeleton shimmer placeholders (light parchment + dark espresso) */
+@keyframes skeletonShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-light {
+  background: linear-gradient(
+    90deg,
+    #ebe8de 0%,
+    #f6f4ee 50%,
+    #ebe8de 100%
+  );
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.6s ease-in-out infinite;
+}
+
+.skeleton-dark {
+  background: linear-gradient(
+    90deg,
+    #1c1a14 0%,
+    #2a281f 50%,
+    #1c1a14 100%
+  );
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.6s ease-in-out infinite;
 }

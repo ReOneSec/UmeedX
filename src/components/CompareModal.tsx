@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { SkeletonImage } from "@/components/SkeletonImage";
 import { useEffect } from "react";
 import { ArrowRight, X } from "lucide-react";
 import type { Product } from "@/data/products";
@@ -100,10 +100,11 @@ export function CompareModal({
                   {products.map((p) => (
                     <th key={p.id} className="min-w-[170px] px-3 pb-4 align-top">
                       <div className="relative mb-2.5 h-24 w-full overflow-hidden bg-cream">
-                        <Image
+                        <SkeletonImage
                           src={p.image}
                           alt={p.name}
                           fill
+                          tone="light"
                           loading="lazy"
                           decoding="async"
                           sizes="240px"

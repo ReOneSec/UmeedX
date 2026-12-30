@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { SkeletonImage } from "@/components/SkeletonImage";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
@@ -61,10 +61,11 @@ function ProductCard({
       } ${className}`}
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-espresso">
-        <Image
+        <SkeletonImage
           src={product.image}
           alt={`${product.name} from ${product.origin}`}
           fill
+          tone="dark"
           loading="lazy"
           decoding="async"
           draggable={false}

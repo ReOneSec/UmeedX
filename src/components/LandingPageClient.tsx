@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Image from "next/image";
+import { SkeletonImage } from "@/components/SkeletonImage";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import {
   ArrowRight,
@@ -54,8 +54,16 @@ const GlobalTradeGlobe = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-[340px] items-center justify-center bg-[#191c14] text-xs text-cream/60 sm:h-[420px] lg:h-[460px]">
-        Loading map…
+      <div
+        className="flex h-[340px] items-center justify-center bg-[#191c14] sm:h-[420px] lg:h-[460px]"
+        aria-label="Loading export route map"
+      >
+        <div className="relative h-56 w-56 rounded-full border border-cream/10 sm:h-64 sm:w-64">
+          <div className="skeleton-dark absolute inset-2 rounded-full opacity-80" />
+          <div className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-cream/10" />
+          <div className="absolute inset-y-4 left-1/2 w-[38%] -translate-x-1/2 rounded-full border border-cream/10" />
+          <div className="absolute inset-y-4 left-1/2 w-[72%] -translate-x-1/2 rounded-full border border-cream/10" />
+        </div>
       </div>
     ),
   }
@@ -222,10 +230,11 @@ export function LandingPageClient() {
         {/* ---------------------------------------------------------------- */}
         <section className="relative flex min-h-[92vh] flex-col justify-between overflow-hidden bg-obsidian pt-16 lg:min-h-screen">
           {/* Macro photo left-weighted so ginger, haldi, makhana, sesame & jute stay unobstructed */}
-          <Image
+          <SkeletonImage
             src="/images/hero-spices.webp"
             alt="Haldi turmeric fingers, sliced aromatic ginger, popped makhana, sesame seeds, and jute cord on dark slate"
             fill
+            tone="dark"
             loading="lazy"
             decoding="async"
             sizes="100vw"
@@ -391,10 +400,11 @@ export function LandingPageClient() {
         <section className="border-y border-olive-200 bg-cream py-20">
           <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             <div className="group relative aspect-[4/3] overflow-hidden bg-espresso lg:col-span-5">
-              <Image
+              <SkeletonImage
                 src="/images/product-haldi.webp"
                 alt="Dried turmeric fingers and ground powder on dark slate"
                 fill
+                tone="dark"
                 loading="lazy"
                 decoding="async"
                 sizes="(max-width: 1024px) 100vw, 42vw"
@@ -550,8 +560,16 @@ export function LandingPageClient() {
                       onSelectPort={setSelectedPortId}
                     />
                   ) : (
-                    <div className="flex h-[340px] items-center justify-center bg-[#191c14] text-xs text-cream/55 sm:h-[420px] lg:h-[460px]">
-                      Loading export route map…
+                    <div
+                      className="flex h-[340px] items-center justify-center bg-[#191c14] sm:h-[420px] lg:h-[460px]"
+                      aria-label="Export route map loading"
+                    >
+                      <div className="relative h-56 w-56 rounded-full border border-cream/10 sm:h-64 sm:w-64">
+                        <div className="skeleton-dark absolute inset-2 rounded-full opacity-80" />
+                        <div className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-cream/10" />
+                        <div className="absolute inset-y-4 left-1/2 w-[38%] -translate-x-1/2 rounded-full border border-cream/10" />
+                        <div className="absolute inset-y-4 left-1/2 w-[72%] -translate-x-1/2 rounded-full border border-cream/10" />
+                      </div>
                     </div>
                   )}
                 </div>
