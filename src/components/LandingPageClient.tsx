@@ -135,6 +135,7 @@ export function LandingPageClient() {
   const [rfqPort, setRfqPort] = useState("");
   const [rfqNotes, setRfqNotes] = useState("");
   const [rfqError, setRfqError] = useState<string | null>(null);
+  const [rfqSubmitting, setRfqSubmitting] = useState(false);
   const [rfqSubmittedRef, setRfqSubmittedRef] = useState<string | null>(null);
 
   const activeProduct: Product | null = useMemo(
@@ -201,7 +202,7 @@ export function LandingPageClient() {
     );
   };
 
-  const handleRfqSubmit = (e: FormEvent) => {
+  const handleRfqSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!rfqName.trim() || !rfqEmail.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rfqEmail)) {
       setRfqError("Enter your name and a valid business email address.");
@@ -211,9 +212,74 @@ export function LandingPageClient() {
       setRfqError("Select at least one commodity.");
       return;
     }
+
     setRfqError(null);
-    const code = `UX-${new Date().getFullYear()}-${String(Math.floor(1000 + Math.random() * 9000))}`;
-    setRfqSubmittedRef(code);
+    setRfqSubmitting(true);
+
+    const selectedDetails = rfqProducts
+      .map((id) => PRODUCTS.find((p) => p.id === id))
+      .filter((p): p is Product => Boolean(p));
+    const commodityNames = selectedDetails.map((p) => p.shortName).join(", ");
+    const commodityLines = selectedDetails.map((p) => `${p.name} (HS ${p.hsCode})`).join(", ");
+    const refCode = `UX-${new Date().getFullYear()}-${String(Math.floor(1000 + Math.random() * 9000))}`;
+
+    const formData = new FormData(e.currentTarget);
+    formData.append(
+      "access_key",
+      process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ?? "e6488ad7-f73d-43c8-81b4-c9d9f5610e64"
+    );
+    formData.append("subject", `UmeedX Export Inquiry [${refCode}] — ${commodityNames}`);
+    formData.append("from_name", "UmeedX Website Inquiry");
+    formData.set("name", rfqName.trim());
+    formData.set("email", rfqEmail.trim());
+    formData.set("company", rfqCompany.trim() || "—");
+    formData.set("commodities", commodityLines);
+    formData.set("volume", rfqVolume);
+    formData.set("incoterm", rfqIncoterm);
+    formData.set("destination_port", rfqPort.trim() || "—");
+    formData.set("reference_id", refCode);
+    formData.set(
+      "message",
+      [
+        `Reference: ${refCode}`,
+        `Commodities: ${commodityLines}`,
+        `Volume: ${rfqVolume}`,
+        `Incoterm: ${rfqIncoterm}`,
+        `Company: ${rfqCompany.trim() || "—"}`,
+        `Destination Port: ${rfqPort.trim() || "—"}`,
+        "",
+        `Grade / Packing Notes:`,
+        rfqNotes.trim() || "None provided",
+      ].join("\n")
+    );
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
+      });
+      const data = (await response.json()) as { success?: boolean; message?: string };
+
+      if (!response.ok || !data.success) {
+        setRfqError(
+          data.message || `Submission failed. Please email us directly at ${SITE_CONFIG.email}.`
+        );
+        return;
+      }
+
+      setRfqSubmittedRef(refCode);
+      setRfqName("");
+      setRfqCompany("");
+      setRfqEmail("");
+      setRfqPort("");
+      setRfqNotes("");
+    } catch {
+      setRfqError(
+        `Network error while sending inquiry. Please try again or email ${SITE_CONFIG.email}.`
+      );
+    } finally {
+      setRfqSubmitting(false);
+    }
   };
 
   return (
@@ -711,7 +777,11 @@ export function LandingPageClient() {
               <dl className="mt-8 space-y-3 border-t border-olive-200 pt-6 text-sm text-olive-800">
                 <div>
                   <dt className="text-xs text-olive-500">Email</dt>
-                  <dd className="font-medium text-olive-950">{SITE_CONFIG.email}</dd>
+                  <dd className="font-medium text-olive-950">
+                    <a href={`mailto:${SITE_CONFIG.email}`} className="link-slide hover:text-olive-700">
+                      {SITE_CONFIG.email}
+                    </a>
+                  </dd>
                 </div>
                 <div>
                   <dt className="text-xs text-olive-500">Telephone</dt>
@@ -727,31 +797,41 @@ export function LandingPageClient() {
             <div className="border border-olive-200 bg-white p-6 sm:p-8 lg:col-span-7">
               {rfqSubmittedRef ? (
                 <div className="py-10 text-center">
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-olive-600">
-                    Inquiry recorded (demo)
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-olive-700">
+                    Inquiry sent
                   </p>
                   <h3 className="mt-2 font-serif text-2xl font-medium text-olive-950">
                     Reference {rfqSubmittedRef}
                   </h3>
                   <p className="mx-auto mt-3 max-w-md text-xs leading-relaxed text-olive-700">
-                    Prepared locally for{" "}
+                    Your inquiry for{" "}
                     {rfqProducts
                       .map((id) => PRODUCTS.find((p) => p.id === id)?.shortName)
                       .filter(Boolean)
                       .join(", ")}{" "}
-                    ({rfqVolume}, {rfqIncoterm}). Connect this handler to your mail or CRM endpoint
-                    to send live inquiries to {SITE_CONFIG.email}.
+                    ({rfqVolume}, {rfqIncoterm}) has been submitted to{" "}
+                    <span className="font-medium text-olive-950">{SITE_CONFIG.email}</span>. We
+                    will reply with availability, specifications, and pricing.
                   </p>
                   <button
                     type="button"
                     onClick={() => setRfqSubmittedRef(null)}
-                    className="mt-6 rounded-sm bg-olive-900 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.08em] text-parchment"
+                    className="btn-lift mt-6 rounded-sm bg-olive-900 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.08em] text-parchment hover:bg-olive-800"
                   >
                     New inquiry
                   </button>
                 </div>
               ) : (
                 <form onSubmit={handleRfqSubmit} className="space-y-5" noValidate>
+                  {/* Web3Forms spam honeypot */}
+                  <input
+                    type="checkbox"
+                    name="botcheck"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    className="hidden"
+                    aria-hidden="true"
+                  />
                   <div>
                     <span className="block text-xs font-semibold text-olive-900">Commodities</span>
                     <div className="mt-2 flex flex-wrap gap-2">
@@ -818,6 +898,7 @@ export function LandingPageClient() {
                       </label>
                       <input
                         id="rfq-name"
+                        name="name"
                         type="text"
                         required
                         value={rfqName}
@@ -832,6 +913,7 @@ export function LandingPageClient() {
                       </label>
                       <input
                         id="rfq-company"
+                        name="company"
                         type="text"
                         value={rfqCompany}
                         onChange={(e) => setRfqCompany(e.target.value)}
@@ -848,6 +930,7 @@ export function LandingPageClient() {
                       </label>
                       <input
                         id="rfq-email"
+                        name="email"
                         type="email"
                         required
                         value={rfqEmail}
@@ -862,6 +945,7 @@ export function LandingPageClient() {
                       </label>
                       <input
                         id="rfq-port"
+                        name="destination_port"
                         type="text"
                         value={rfqPort}
                         onChange={(e) => setRfqPort(e.target.value)}
@@ -877,6 +961,7 @@ export function LandingPageClient() {
                     </label>
                     <textarea
                       id="rfq-notes"
+                      name="message"
                       rows={2}
                       value={rfqNotes}
                       onChange={(e) => setRfqNotes(e.target.value)}
@@ -893,10 +978,13 @@ export function LandingPageClient() {
 
                   <button
                     type="submit"
-                    className="btn-lift group inline-flex w-full items-center justify-center gap-2 rounded-sm bg-olive-900 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.09em] text-parchment hover:bg-olive-800"
+                    disabled={rfqSubmitting}
+                    className="btn-lift group inline-flex w-full items-center justify-center gap-2 rounded-sm bg-olive-900 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.09em] text-parchment hover:bg-olive-800 disabled:cursor-not-allowed disabled:opacity-70"
                   >
-                    <span>Send inquiry</span>
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                    <span>{rfqSubmitting ? "Sending inquiry…" : "Send inquiry"}</span>
+                    {!rfqSubmitting && (
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                    )}
                   </button>
                 </form>
               )}

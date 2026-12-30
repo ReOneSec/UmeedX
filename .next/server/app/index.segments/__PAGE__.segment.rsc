@@ -1,7 +1,7 @@
 2:"$Sreact.fragment"
 3:"/_next/static/chunks/12zzghlqdi8c5.js"
-4:"/_next/static/chunks/2a9-y9r9atywu.js"
-5:"/_next/static/chunks/10c00jnw62_x4.js"
+4:"/_next/static/chunks/0dt5qok-efx-1.js"
+5:"/_next/static/chunks/3pyzcjvz6bwvo.js"
 6:"LandingPageClient"
 7:I[63684,["$3","$4","$5"],"$6"]
 8:I[97367,["$3"],"OutletBoundary"]
@@ -11,8 +11,8 @@ e:I[97367,["$3"],"$d"]
 f:"MetadataBoundary"
 10:I[97367,["$3"],"$f"]
 c:X
-1:[["children",{"s":"__PAGE__","h":128,"d":{"r":["$","$2","c",{"children":[["$","$L7",null,{}],[["$","script","script-0",{"src":"/_next/static/chunks/2a9-y9r9atywu.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/10c00jnw62_x4.js","async":true}]],["$","$L8",null,{"children":["$","$9",null,{"name":"Next.MetadataOutlet","children":"$@a"}]}]]}],"p":"$@b","v":null,"s":"$c"}}]]
-0:{"t":{"t":{"s":"","h":20,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$Le",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#1e1b14"}]]}],["$","$L10",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$9",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"UmeedX — Indian Agricultural Commodities for Export"}],["$","meta","1",{"name":"description","content":"Product specifications, HS codes, packaging details, and export inquiry desk for Aromatic Ginger, Jute, Makhana, Haldi, Coconut Flesh, and Sesame Seeds sourced from India."}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@11","v":null,"s":"$c"}},"u":"$@12","b":"l-UixW6xMehlwiD7BMDAw"}
+1:[["children",{"s":"__PAGE__","h":128,"d":{"r":["$","$2","c",{"children":[["$","$L7",null,{}],[["$","script","script-0",{"src":"/_next/static/chunks/0dt5qok-efx-1.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/3pyzcjvz6bwvo.js","async":true}]],["$","$L8",null,{"children":["$","$9",null,{"name":"Next.MetadataOutlet","children":"$@a"}]}]]}],"p":"$@b","v":null,"s":"$c"}}]]
+0:{"t":{"t":{"s":"","h":20,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$Le",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#1e1b14"}]]}],["$","$L10",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$9",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"UmeedX — Indian Agricultural Commodities for Export"}],["$","meta","1",{"name":"description","content":"Product specifications, HS codes, packaging details, and export inquiry desk for Aromatic Ginger, Jute, Makhana, Haldi, Coconut Flesh, and Sesame Seeds sourced from India."}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@11","v":null,"s":"$c"}},"u":"$@12","b":"bTo4SkfnCVdbo-UR6w8mr"}
 a:null
 12:true
 c:300

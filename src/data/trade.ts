@@ -45,7 +45,7 @@ export interface FaqItem {
 export const SITE_CONFIG = {
   brand: "UmeedX",
   tagline: "Indian Agricultural Commodity Exports",
-  email: "exports@umeedx.com",
+  email: "info@umeedx.com",
   phone: "+91 22 4000 0000",
   hubs: "Mumbai · Kolkata · Darbhanga",
   address: "Navi Mumbai Export Zone, Maharashtra 400703, India",
