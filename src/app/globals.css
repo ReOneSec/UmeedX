@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-olive-50: #f4f3ec;
+  --color-olive-100: #e8e6d8;
+  --color-olive-200: #d5d1bc;
+  --color-olive-300: #b7b190;
+  --color-olive-400: #968f63;
+  --color-olive-500: #7f783b;
+  --color-olive-600: #63602f;
+  --color-olive-700: #4f592d;
+  --color-olive-800: #3d4523;
+  --color-olive-900: #292e18;
+  --color-olive-950: #1b1e10;
+
+  --color-brass-400: #cfa048;
+  --color-brass-500: #b58328;
+  --color-brass-600: #92661c;
+
+  --color-cream: #f2efe7;
+  --color-parchment: #f8f6f1;
+  --color-chip: #efece3;
+  --color-sage: #9aa582;
+  --color-espresso: #1e1b14;
+  --color-obsidian: #15130e;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #f8f6f1;
+  color: #1b1e10;
+}
+
+body {
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f2efe7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b7b190;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #63602f;
+}
+
+/* Tactile editorial link underline sweep (left -> right) */
+.link-slide {
+  position: relative;
+}
+
+.link-slide::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1px;
+  width: 100%;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-slide:hover::after,
+.link-slide:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Crisp tactile lift for solid and outlined buttons */
+.btn-lift {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.btn-lift:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 8px 20px -10px rgba(21, 19, 14, 0.45);
+}
+
+.btn-lift:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* Subtle top hairline sweep for cards & grid cells */
+.rule-sweep {
+  position: relative;
+}
+
+.rule-sweep::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background-color: #b58328;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.rule-sweep:hover::before,
+.rule-sweep:focus-within::before {
+  transform: scaleX(1);
+}
+
+/* Smooth right-to-left card entrance when switching filters/grid */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(34px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes drawerIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-drawer {
+  animation: drawerIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-modal {
+  animation: modalIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+:focus-visible {
+  outline: 2px solid #92661c;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-slide-in-right {
+    animation: none;
+  }
+  .btn-lift:hover {
+    transform: none;
+  }
+}
