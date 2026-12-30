@@ -70,7 +70,7 @@ export const PRODUCTS: Product[] = [
     hsNote: "Galangal rhizomes and roots (dried common ginger: 0910.1110)",
     origin: "Assam, Meghalaya & Kerala",
     harvestSeason: "Nov – Feb",
-    image: "/images/product-aromatic-ginger.jpg",
+    image: "/images/product-aromatic-ginger.webp",
     accentHex: "#a17d3e",
     description:
       "Sun- and kiln-dried aromatic ginger rhizomes supplied whole, sliced, or milled for essential oil distillation, seasoning blends, and botanical extracts.",
@@ -123,7 +123,7 @@ export const PRODUCTS: Product[] = [
     hsNote: "Raw or retted jute; woven hessian and sacking under 5310.10",
     origin: "West Bengal & Bihar",
     harvestSeason: "Jul – Oct",
-    image: "/images/product-jute.jpg",
+    image: "/images/product-jute.webp",
     accentHex: "#b08234",
     description:
       "Water-retted tossa and white jute fibers supplied as thick braided jute plaits, raw pressed bales, and vegetable-oil-treated hessian cloth for packaging and natural textiles.",
@@ -175,7 +175,7 @@ export const PRODUCTS: Product[] = [
     hsNote: "Popped unflavored Makhana (roasted/flavored: 2008.1929)",
     origin: "Darbhanga & Madhubani, Bihar",
     harvestSeason: "Aug – Nov",
-    image: "/images/product-makhana.jpg",
+    image: "/images/product-makhana.webp",
     accentHex: "#b8ac8e",
     description:
       "Popped wetland lotus seeds from Bihar’s Mithila region, graded by Sutta diameter and packed under nitrogen flush to preserve crispness in sea transit.",
@@ -228,7 +228,7 @@ export const PRODUCTS: Product[] = [
     hsNote: "Whole fingers (0910.3010) · Ground turmeric powder (0910.3020)",
     origin: "Erode, Sangli & Kandhamal",
     harvestSeason: "Jan – Apr",
-    image: "/images/product-haldi.jpg",
+    image: "/images/product-haldi.webp",
     accentHex: "#c2861e",
     description:
       "Steam-cured, solar-dried whole turmeric fingers and ground powder from Tamil Nadu, Maharashtra, and Odisha, screened for curcumin content and zero lead chromate.",
@@ -281,7 +281,7 @@ export const PRODUCTS: Product[] = [
     hsNote: "Desiccated coconut (0801.1100) · Dried copra halves (0801.1920)",
     origin: "Pollachi, Kerala & Karnataka",
     harvestSeason: "Year-round",
-    image: "/images/product-coconut-flesh.jpg",
+    image: "/images/product-coconut-flesh.webp",
     accentHex: "#7a8962",
     description:
       "Pared, steam-blanched, and low-temperature dried coconut kernel supplied as fine/medium desiccated cuts, flakes, and edible cup or ball copra.",
@@ -334,7 +334,7 @@ export const PRODUCTS: Product[] = [
     hsNote: "Natural white, black, brown, and mechanically hulled sesame seeds",
     origin: "Gujarat & Rajasthan",
     harvestSeason: "Oct–Dec & Apr–Jun",
-    image: "/images/product-sesame.jpg",
+    image: "/images/product-sesame.webp",
     accentHex: "#9e8558",
     description:
       "Color-sorted natural white, mechanically hulled, and black sesame seeds processed to 99.95–99.98% purity with ETO-free and Salmonella-negative certification.",

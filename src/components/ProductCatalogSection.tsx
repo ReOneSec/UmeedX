@@ -65,6 +65,8 @@ function ProductCard({
           src={product.image}
           alt={`${product.name} from ${product.origin}`}
           fill
+          loading="lazy"
+          decoding="async"
           draggable={false}
           sizes="(max-width: 640px) 86vw, (max-width: 1024px) 46vw, 390px"
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"

@@ -104,6 +104,8 @@ export function CompareModal({
                           src={p.image}
                           alt={p.name}
                           fill
+                          loading="lazy"
+                          decoding="async"
                           sizes="240px"
                           className="object-cover"
                         />

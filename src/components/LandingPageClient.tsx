@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { useMemo, useRef, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import {
   ArrowRight,
   ArrowUp,
@@ -96,6 +96,25 @@ export function LandingPageClient() {
   const [selectedPortId, setSelectedPortId] = useState<string>("rotterdam");
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
   const [heroPreviewId, setHeroPreviewId] = useState<string>("haldi");
+  const globeWrapRef = useRef<HTMLDivElement | null>(null);
+  const [globeReady, setGlobeReady] = useState(false);
+
+  // Lazy-mount the heavy 3D globe + Natural Earth cartography when scrolled near
+  useEffect(() => {
+    const el = globeWrapRef.current;
+    if (!el || globeReady) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setGlobeReady(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "320px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [globeReady]);
 
   // Inquiry form state
   const quoteRef = useRef<HTMLElement | null>(null);
@@ -204,10 +223,11 @@ export function LandingPageClient() {
         <section className="relative flex min-h-[92vh] flex-col justify-between overflow-hidden bg-obsidian pt-16 lg:min-h-screen">
           {/* Macro photo left-weighted so ginger, haldi, makhana, sesame & jute stay unobstructed */}
           <Image
-            src="/images/hero-spices.jpg"
+            src="/images/hero-spices.webp"
             alt="Haldi turmeric fingers, sliced aromatic ginger, popped makhana, sesame seeds, and jute cord on dark slate"
             fill
-            priority
+            loading="lazy"
+            decoding="async"
             sizes="100vw"
             className="object-cover object-[24%_center] sm:object-left lg:object-center"
           />
@@ -372,9 +392,11 @@ export function LandingPageClient() {
           <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             <div className="group relative aspect-[4/3] overflow-hidden bg-espresso lg:col-span-5">
               <Image
-                src="/images/product-haldi.jpg"
+                src="/images/product-haldi.webp"
                 alt="Dried turmeric fingers and ground powder on dark slate"
                 fill
+                loading="lazy"
+                decoding="async"
                 sizes="(max-width: 1024px) 100vw, 42vw"
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
               />
@@ -520,12 +542,18 @@ export function LandingPageClient() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid items-center gap-10 lg:grid-cols-12">
               <div className="lg:col-span-7">
-                <div className="overflow-hidden border border-cream/10 bg-[#191c14]">
-                  <GlobalTradeGlobe
-                    ports={TRADE_PORTS}
-                    selectedPortId={selectedPortId}
-                    onSelectPort={setSelectedPortId}
-                  />
+                <div ref={globeWrapRef} className="overflow-hidden border border-cream/10 bg-[#191c14]">
+                  {globeReady ? (
+                    <GlobalTradeGlobe
+                      ports={TRADE_PORTS}
+                      selectedPortId={selectedPortId}
+                      onSelectPort={setSelectedPortId}
+                    />
+                  ) : (
+                    <div className="flex h-[340px] items-center justify-center bg-[#191c14] text-xs text-cream/55 sm:h-[420px] lg:h-[460px]">
+                      Loading export route map…
+                    </div>
+                  )}
                 </div>
                 <p className="mt-2.5 text-[11px] text-cream/55">
                   Drag globe or click a port row to inspect transit benchmarks from India (JNPT /

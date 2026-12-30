@@ -86,6 +86,8 @@ export function ProductDrawer({
                 src={product.image}
                 alt={`${product.name} — ${product.origin}`}
                 fill
+                loading="lazy"
+                decoding="async"
                 sizes="576px"
                 className="object-cover"
               />
